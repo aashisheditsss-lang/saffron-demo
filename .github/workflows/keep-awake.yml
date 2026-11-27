@@ -1,0 +1,13 @@
+# Render's free plan sleeps after 15 idle minutes; this visits the demo so it stays awake.
+# shortcut: GitHub may delay scheduled runs, so the demo can still nap now and then; a paid Render plan never sleeps.
+name: Keep demo awake
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 -o /dev/null -w '%{http_code} in %{time_total}s\n' https://saffron-demo.onrender.com/demo
